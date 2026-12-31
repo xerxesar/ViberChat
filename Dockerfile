@@ -41,6 +41,7 @@ COPY --chown=node:node packages/data-provider/package.json ./packages/data-provi
 COPY --chown=node:node packages/data-schemas/package.json ./packages/data-schemas/package.json
 COPY --chown=node:node packages/api/package.json ./packages/api/package.json
 COPY --chown=node:node vendor/code ./vendor/code
+COPY --chown=node:node vendor/xlsx-0.20.3.tgz ./vendor/xlsx-0.20.3.tgz
 COPY --chown=node:node packages/chat/package.json ./packages/chat/package.json
 
 RUN --mount=type=cache,target=/home/node/.npm,uid=1000,gid=1000 \
