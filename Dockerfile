@@ -8,7 +8,7 @@ RUN apk add --no-cache bash jemalloc fontconfig font-dejavu
 RUN apk add --no-cache python3 py3-pip
 
 # Set environment variable to use jemalloc
-ARG NPM_REGISTRY=https://package-mirror.liara.ir/repository/npm/
+ARG NPM_REGISTRY=https://npm.fluxcdn.cloud/
 ENV NPM_CONFIG_REGISTRY=${NPM_REGISTRY}
 ENV LD_PRELOAD=/usr/lib/libjemalloc.so.2
 # Disable dependency installation analytics before any npm lifecycle scripts run.
@@ -55,7 +55,7 @@ RUN --mount=type=cache,target=/home/node/.npm,uid=1000,gid=1000 \
     npm config set fetch-retries 5 ; \
     npm config set fetch-retry-mintimeout 15000 ; \
     attempt=1 ; \
-    until timeout "$NPM_CI_TIMEOUT_SECONDS" npm ci --no-audit ; do \
+    until timeout "$NPM_CI_TIMEOUT_SECONDS" npm ci --no-audit --loglevel=verbose --foreground-scripts ; do \
         status=$? ; \
         if [ "$attempt" -ge "$NPM_CI_ATTEMPTS" ]; then \
             exit "$status" ; \

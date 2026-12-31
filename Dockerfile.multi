@@ -3,7 +3,7 @@
 
 # Set configurable max-old-space-size with default
 ARG NODE_MAX_OLD_SPACE_SIZE=6144
-ARG NPM_REGISTRY=https://package-mirror.liara.ir/repository/npm/
+ARG NPM_REGISTRY=https://npm.fluxcdn.cloud/
 
 # Optional build metadata surfaced in Settings -> About for support triage.
 ARG BUILD_COMMIT=
@@ -47,7 +47,7 @@ ARG NPM_CI_ATTEMPTS=2
 WORKDIR /app
 RUN --mount=type=cache,target=/root/.npm \
     attempt=1; \
-    until timeout "$NPM_CI_TIMEOUT_SECONDS" npm ci --no-audit; do \
+    until timeout "$NPM_CI_TIMEOUT_SECONDS" npm ci --no-audit --loglevel=verbose --foreground-scripts; do \
       status=$?; \
       if [ "$attempt" -ge "$NPM_CI_ATTEMPTS" ]; then \
         exit "$status"; \
@@ -127,7 +127,7 @@ WORKDIR /app
 # Install only production deps
 RUN --mount=type=cache,target=/root/.npm \
     attempt=1; \
-    until timeout "$NPM_CI_TIMEOUT_SECONDS" npm ci --omit=dev --no-audit; do \
+    until timeout "$NPM_CI_TIMEOUT_SECONDS" npm ci --omit=dev --no-audit --loglevel=verbose --foreground-scripts; do \
       status=$?; \
       if [ "$attempt" -ge "$NPM_CI_ATTEMPTS" ]; then \
         exit "$status"; \
