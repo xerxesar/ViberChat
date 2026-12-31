@@ -8,7 +8,7 @@ RUN apk add --no-cache bash jemalloc fontconfig font-dejavu
 RUN apk add --no-cache python3 py3-pip
 
 # Set environment variable to use jemalloc
-ARG NPM_REGISTRY=https://npm.fluxcdn.cloud/
+ARG NPM_REGISTRY=https://mirror-npm.runflare.com
 ENV NPM_CONFIG_REGISTRY=${NPM_REGISTRY}
 ENV LD_PRELOAD=/usr/lib/libjemalloc.so.2
 # Disable dependency installation analytics before any npm lifecycle scripts run.

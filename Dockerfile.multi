@@ -3,7 +3,7 @@
 
 # Set configurable max-old-space-size with default
 ARG NODE_MAX_OLD_SPACE_SIZE=6144
-ARG NPM_REGISTRY=https://npm.fluxcdn.cloud/
+ARG NPM_REGISTRY=https://mirror-npm.runflare.com
 
 # Optional build metadata surfaced in Settings -> About for support triage.
 ARG BUILD_COMMIT=
