@@ -8,6 +8,8 @@ RUN apk add --no-cache bash jemalloc fontconfig font-dejavu
 RUN apk add --no-cache python3 py3-pip
 
 # Set environment variable to use jemalloc
+ARG NPM_REGISTRY=https://package-mirror.liara.ir/repository/npm/
+ENV NPM_CONFIG_REGISTRY=${NPM_REGISTRY}
 ENV LD_PRELOAD=/usr/lib/libjemalloc.so.2
 # Disable dependency installation analytics before any npm lifecycle scripts run.
 ENV SCARF_ANALYTICS=false
@@ -47,6 +49,8 @@ RUN --mount=type=cache,target=/home/node/.npm,uid=1000,gid=1000 \
     # Create directories for the volumes to inherit the correct permissions
     mkdir -p /app/client/public/images /app/logs /app/uploads /app/skill /app/data ; \
     chmod 1777 /app/data ; \
+    npm config set registry "$NPM_CONFIG_REGISTRY" ; \
+    npm config set replace-registry-host always ; \
     npm config set fetch-retry-maxtimeout 600000 ; \
     npm config set fetch-retries 5 ; \
     npm config set fetch-retry-mintimeout 15000 ; \

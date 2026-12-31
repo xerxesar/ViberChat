@@ -3,6 +3,7 @@
 
 # Set configurable max-old-space-size with default
 ARG NODE_MAX_OLD_SPACE_SIZE=6144
+ARG NPM_REGISTRY=https://package-mirror.liara.ir/repository/npm/
 
 # Optional build metadata surfaced in Settings -> About for support triage.
 ARG BUILD_COMMIT=
@@ -13,6 +14,8 @@ ARG BUILD_DATE=
 FROM docker.io/library/node:24.24.0-alpine AS base-min
 ARG NPM_CI_TIMEOUT_SECONDS=1500
 ARG NPM_CI_ATTEMPTS=2
+ARG NPM_REGISTRY
+ENV NPM_CONFIG_REGISTRY=${NPM_REGISTRY}
 RUN apk upgrade --no-cache
 RUN apk add --no-cache bash jemalloc
 # Set environment variable to use jemalloc
@@ -22,7 +25,9 @@ ENV SCARF_ANALYTICS=false
 
 WORKDIR /app
 RUN apk --no-cache add curl
-RUN npm config set fetch-retry-maxtimeout 600000 && \
+RUN npm config set registry "$NPM_CONFIG_REGISTRY" && \
+    npm config set replace-registry-host always && \
+    npm config set fetch-retry-maxtimeout 600000 && \
     npm config set fetch-retries 5 && \
     npm config set fetch-retry-mintimeout 15000
 COPY package*.json ./
