@@ -54,7 +54,7 @@ RUN --mount=type=cache,target=/home/node/.npm,uid=1000,gid=1000 \
     npm config set fetch-retries 5 ; \
     npm config set fetch-retry-mintimeout 15000 ; \
     attempt=1 ; \
-    until timeout "$NPM_CI_TIMEOUT_SECONDS" npm ci --no-audit --loglevel=verbose --foreground-scripts ; do \
+    until timeout "$NPM_CI_TIMEOUT_SECONDS" env NODE_OPTIONS=--dns-result-order=ipv4first npm ci --no-audit --loglevel=verbose --foreground-scripts ; do \
         status=$? ; \
         if [ "$attempt" -ge "$NPM_CI_ATTEMPTS" ]; then \
             exit "$status" ; \
