@@ -91,7 +91,7 @@ export function buildAskShortcutModal(
     threadTs: string;
     messageText?: string;
   },
-  appTitle = 'LibreChat',
+  appTitle = 'ViberChat',
 ): SlackView {
   const { quotedText, serialized } = serializeAskMetadata(
     {

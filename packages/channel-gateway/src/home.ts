@@ -108,7 +108,7 @@ export function noAgentMessage(appTitle: string): string {
  * Builds the Slack App Home view (`type: 'home'`) using plain_text for all untrusted names,
  * descriptions, and account labels so user-authored strings cannot inject Slack mrkdwn or mentions.
  */
-export function buildAppHomeView(snapshot: SlackHomeSnapshot, appTitle = 'LibreChat'): SlackView {
+export function buildAppHomeView(snapshot: SlackHomeSnapshot, appTitle = 'ViberChat'): SlackView {
   const blocks: SlackBlocks = [
     {
       type: 'header',
@@ -257,7 +257,7 @@ export function buildAgentPickerResponse(
   result: SlackAgentSwitchResult,
   opts?: { appTitle?: string; singleAgentName?: string },
 ): { response_type: 'ephemeral'; text: string; blocks: SlackBlocks } {
-  const appTitle = opts?.appTitle || 'LibreChat';
+  const appTitle = opts?.appTitle || 'ViberChat';
   if (!result.ok) {
     if (result.error === 'unlinked') {
       const text = `Link your ${appTitle} account before switching agents. Send a direct message to this app to receive a link card.`;

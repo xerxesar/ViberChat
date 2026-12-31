@@ -8,6 +8,7 @@ import { cn } from '~/utils';
 
 /** Served with the app; shown when no logo is configured or the configured one fails to load. */
 export const DEFAULT_LOGO = 'assets/logo.svg';
+export const DEFAULT_ICON_LOGO = 'assets/logo-icon.svg';
 
 type Branding = { title?: string; url?: string; darkUrl?: string };
 
@@ -18,6 +19,8 @@ type LogoProps = {
   className?: string;
   /** Overrides the localized alt text; pass `""` where a title beside the logo names it. */
   alt?: string;
+  /** Uses the compact icon instead of the full logo (sidebar, channel pages). */
+  variant?: 'full' | 'icon';
   /** Shows the app title as text when no image can be shown. */
   titleFallback?: boolean;
 };
@@ -27,12 +30,19 @@ type LogoProps = {
  * `APP_LOGO_DARK_URL`). Every place the logo sits renders this, so a new one honors the setting
  * without reading the config itself.
  */
-export default function Logo({ className, alt, titleFallback = false }: LogoProps) {
+export default function Logo({
+  className,
+  alt,
+  variant = 'full',
+  titleFallback = false,
+}: LogoProps) {
   const localize = useLocalize();
   const { data: config } = useGetStartupConfig();
   const [last, setLast] = useAtom(lastBranding);
   const loaded = config != null;
-  const { url, darkUrl } = config?.interface?.logo ?? {};
+  const configured = config?.interface?.logo;
+  const url = variant === 'icon' ? (configured?.iconUrl ?? DEFAULT_ICON_LOGO) : configured?.url;
+  const darkUrl = variant === 'icon' ? undefined : configured?.darkUrl;
   const appTitle = config?.appTitle;
   /* Remembered in the commit that shows it: signing in or out can clear the config again before a
      passive effect's update renders, which left the logo on the shell's or the previous one. */
@@ -45,13 +55,17 @@ export default function Logo({ className, alt, titleFallback = false }: LogoProp
   /* Until `/api/config` answers, the shell's own answer keeps the bundled logo from flashing.
      While it loads again, the logo stays the one it was: a tenant may have set it over the
      one the shell carries. */
-  const pending: Branding = last ?? { url: boot?.logoUrl, darkUrl: boot?.logoDarkUrl };
+  const pending: Branding =
+    last ??
+    (variant === 'icon'
+      ? { url: DEFAULT_ICON_LOGO }
+      : { url: boot?.logoUrl, darkUrl: boot?.logoDarkUrl });
   const brand = loaded ? { title: appTitle, url, darkUrl } : pending;
   const light = useAuthImage(brand.url);
   const dark = useAuthImage(brand.darkUrl);
-  const bundled = useAuthImage(DEFAULT_LOGO);
+  const bundled = useAuthImage(variant === 'icon' ? DEFAULT_ICON_LOGO : DEFAULT_LOGO);
 
-  const title = brand.title?.trim() || 'LibreChat';
+  const title = brand.title?.trim() || 'ViberChat';
   const label = alt ?? localize('com_ui_logo', { 0: title });
   const [baseId, base] = light.showImage
     ? (['light', light] as const)

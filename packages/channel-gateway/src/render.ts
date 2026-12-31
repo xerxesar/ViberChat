@@ -970,7 +970,7 @@ function isAnswerFile(artifact: ChannelArtifact): boolean {
 }
 
 function continueLabel(appTitle: string): string {
-  const title = appTitle.trim() || 'LibreChat';
+  const title = appTitle.trim() || 'ViberChat';
   return `Continue in ${title}`;
 }
 
@@ -1242,7 +1242,7 @@ export function makeSlackPlan(
       : snapshot.text;
   const empty = snapshot.status === 'completed' && !answer.trim();
   // A cancelled run that stored nothing only says it was cancelled.
-  const appTitle = options.appTitle?.trim() || 'LibreChat';
+  const appTitle = options.appTitle?.trim() || 'ViberChat';
   const stopped = snapshot.status === 'cancelled' && Boolean(answer.trim());
   const ending = stopped ? 'Stopped.' : !empty && incomplete;
   if (snapshot.status === 'failed') {
@@ -1480,7 +1480,7 @@ export function streamFinalization(
   parts: readonly ChannelDeliveryPart[],
   shown: string,
   renderer: string,
-  appTitle = 'LibreChat',
+  appTitle = 'ViberChat',
 ): { tail: string; blocks: SlackBlock[] } | null {
   const snapshot = run.snapshot;
   if (

@@ -101,12 +101,14 @@ function readStoredLanguage() {
   }
 }
 
+const DEFAULT_LANGUAGE = 'fa';
+
 function getNavigatorLanguage() {
   if (typeof navigator === 'undefined') {
-    return 'en';
+    return DEFAULT_LANGUAGE;
   }
 
-  return navigator.language || navigator.languages?.[0] || 'en';
+  return navigator.language || navigator.languages?.[0] || DEFAULT_LANGUAGE;
 }
 
 export function normalizeLocale(locale?: string | null): SupportedLocale {
@@ -116,7 +118,7 @@ export function normalizeLocale(locale?: string | null): SupportedLocale {
 export function detectInitialLanguage() {
   const cookieLang = readCookie('lang');
   const storedLang = readStoredLanguage();
-  return normalizeLocale(cookieLang || storedLang || getNavigatorLanguage());
+  return normalizeLocale(cookieLang || storedLang || DEFAULT_LANGUAGE);
 }
 
 export async function ensureLocale(locale?: string | null): Promise<SupportedLocale> {

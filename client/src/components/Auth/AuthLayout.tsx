@@ -148,7 +148,7 @@ function AuthLayout({
       <>
         {!headHidden && (
           <div className="flex w-full flex-col items-center gap-5">
-            <div className="flex h-10 w-full items-center justify-center">
+            <div className="flex h-20 w-full items-center justify-center">
               <Logo className="h-full w-full" titleFallback />
             </div>
             {header != null && header !== '' ? (

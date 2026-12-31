@@ -121,7 +121,7 @@ export function nameSlackManifest(
   manifest: SlackWorkspaceManifest,
   value: string,
 ): SlackWorkspaceManifest {
-  const name = slackAppName(value) || 'LibreChat';
+  const name = slackAppName(value) || 'ViberChat';
   return {
     ...manifest,
     display_information: { name },
